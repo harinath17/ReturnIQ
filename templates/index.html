@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>ReturnIQ | Product Return Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #172033;
+            --muted: #69758b;
+            --line: #e7ebf2;
+            --surface: #fff;
+            --canvas: #f5f7fb;
+            --brand: #5146e5;
+            --brand2: #756cf2;
+            --green: #0d9b72;
+            --green-bg: #e9f8f2;
+            --amber: #b7791f;
+            --amber-bg: #fff6e5;
+            --red: #d44755;
+            --red-bg: #fff0f1;
+            --shadow: 0 18px 50px rgba(30, 43, 75, .07);
+            --radius: 20px
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--canvas);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: 'Inter', sans-serif;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        .shell {
+            max-width: 1200px;
+            margin: auto;
+            padding: 34px 28px 24px
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, var(--brand), #938bff);
+            display: grid;
+            place-items: center;
+            color: white;
+            box-shadow: 0 9px 20px #5146e533
+        }
+
+        .logo svg {
+            width: 24px
+        }
+
+        .brand h1 {
+            font: 700 20px 'Manrope', sans-serif;
+            margin: 0;
+            letter-spacing: -.5px
+        }
+
+        .brand p {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .top-meta {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #20b486;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px #20b4861c
+        }
+
+        .intro {
+            margin: 0 0 24px
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--brand);
+            margin-bottom: 8px
+        }
+
+        .intro h2 {
+            font: 700 clamp(25px, 4vw, 34px) 'Manrope', sans-serif;
+            letter-spacing: -1.2px;
+            margin: 0
+        }
+
+        .intro p {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            letter-spacing: -.1px
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr);
+            gap: 22px;
+            align-items: start
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow)
+        }
+
+        .form-panel {
+            padding: 26px
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 19px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 20px
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font: 700 16px 'Manrope', sans-serif
+        }
+
+        .panel-title svg {
+            width: 19px;
+            color: var(--brand)
+        }
+
+        .model-tag {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            color: #5146c9;
+            background: #f0efff;
+            border: 1px solid #e3e1ff;
+            border-radius: 30px;
+            padding: 7px 10px;
+            white-space: nowrap
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #8a94a7;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.25px;
+            text-transform: uppercase;
+            margin: 22px 0 13px
+        }
+
+        .section-label:first-of-type {
+            margin-top: 0
+        }
+
+        .section-label:after {
+            content: '';
+            height: 1px;
+            background: #edf0f5;
+            flex: 1
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px
+        }
+
+        .fields.three {
+            grid-template-columns: repeat(3, minmax(0, 1fr))
+        }
+
+        .field {
+            min-width: 0
+        }
+
+        .field label {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 650;
+            color: #465168;
+            margin-bottom: 7px
+        }
+
+        .hint {
+            font-size: 10px;
+            font-weight: 500;
+            color: #9aa3b3
+        }
+
+        .control {
+            position: relative
+        }
+
+        .control input,
+        .control select {
+            width: 100%;
+            height: 46px;
+            border: 1px solid #dfe4ed;
+            background: #fbfcfe;
+            border-radius: 11px;
+            padding: 0 13px;
+            color: var(--ink);
+            font-size: 13px;
+            letter-spacing: -.1px;
+            outline: none;
+            transition: .18s
+        }
+
+        .control input:focus,
+        .control select:focus {
+            border-color: #8981f4;
+            box-shadow: 0 0 0 3px #5146e51a;
+            background: #fff
+        }
+
+        .control.prefix input {
+            padding-left: 29px
+        }
+
+        .prefix-mark {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 13px;
+            color: #8993a5;
+            pointer-events: none
+        }
+
+        .control.suffix input {
+            padding-right: 42px
+        }
+
+        .suffix-mark {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 11px;
+            color: #8993a5;
+            pointer-events: none
+        }
+
+        .quick-values {
+            display: flex;
+            gap: 6px;
+            margin-top: 7px
+        }
+
+        .quick-values button {
+            border: 1px solid #e6e9f0;
+            background: #fff;
+            color: #7b8495;
+            border-radius: 7px;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .quick-values button:hover {
+            border-color: #aaa4fa;
+            color: var(--brand);
+            background: #f7f6ff
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px
+        }
+
+        .analyze {
+            flex: 1;
+            min-height: 48px;
+            border: 0;
+            border-radius: 12px;
+            background: linear-gradient(110deg, var(--brand), #7167ed);
+            color: #fff;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 0 9px 18px #5146e52b;
+            transition: .2s
+        }
+
+        .analyze:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 22px #5146e540
+        }
+
+        .analyze:disabled {
+            opacity: .65;
+            cursor: wait;
+            transform: none
+        }
+
+        .reset {
+            border: 1px solid var(--line);
+            background: #fff;
+            color: #69758b;
+            border-radius: 12px;
+            padding: 0 17px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .reset:hover {
+            background: #f8f9fc;
+            color: var(--ink)
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 13px;
+            height: 13px;
+            border: 2px solid #ffffff66;
+            border-top-color: #fff;
+            border-radius: 50%;
+            vertical-align: middle;
+            margin-right: 8px;
+            animation: spin .7s linear infinite
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .result-panel {
+            padding: 26px;
+            min-height: 520px;
+            position: sticky;
+            top: 20px
+        }
+
+        .result-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 19px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .result-head h3 {
+            font: 700 16px 'Manrope', sans-serif;
+            margin: 0
+        }
+
+        .result-head span {
+            font-size: 10px;
+            color: #9aa3b3
+        }
+
+        .empty {
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px
+        }
+
+        .empty-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 22px;
+            background: #f2f1ff;
+            color: var(--brand);
+            display: grid;
+            place-items: center;
+            margin-bottom: 18px
+        }
+
+        .empty-icon svg {
+            width: 30px
+        }
+
+        .empty h4 {
+            font: 700 17px 'Manrope', sans-serif;
+            margin: 0 0 8px
+        }
+
+        .empty p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.65;
+            max-width: 270px;
+            margin: 0
+        }
+
+        .mini-note {
+            margin-top: 23px;
+            padding: 11px 13px;
+            background: #f8f9fc;
+            border: 1px solid #edf0f5;
+            border-radius: 10px;
+            color: #7c879a;
+            font-size: 10px;
+            line-height: 1.5
+        }
+
+        #resultState {
+            display: none;
+            padding-top: 20px;
+            animation: rise .35s ease
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .verdict {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 13px;
+            padding: 14px;
+            border: 1px solid
+        }
+
+        .verdict.high {
+            background: var(--red-bg);
+            border-color: #ffdadd;
+            color: var(--red)
+        }
+
+        .verdict.low {
+            background: var(--green-bg);
+            border-color: #ccefe2;
+            color: var(--green)
+        }
+
+        .verdict-icon {
+            width: 37px;
+            height: 37px;
+            border-radius: 11px;
+            background: #ffffffb8;
+            display: grid;
+            place-items: center;
+            flex: none
+        }
+
+        .verdict-icon svg {
+            width: 20px
+        }
+
+        .verdict strong {
+            display: block;
+            font: 700 13px 'Manrope', sans-serif
+        }
+
+        .verdict small {
+            display: block;
+            color: #737f91;
+            font-size: 10px;
+            margin-top: 3px;
+            line-height: 1.4
+        }
+
+        .gauge-area {
+            display: flex;
+            justify-content: center;
+            padding: 20px 0 15px
+        }
+
+        .gauge {
+            width: 180px;
+            height: 180px;
+            position: relative
+        }
+
+        .gauge svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg)
+        }
+
+        .track,
+        .progress {
+            fill: none;
+            stroke-width: 12
+        }
+
+        .track {
+            stroke: #edf0f5
+        }
+
+        .progress {
+            stroke: var(--brand);
+            stroke-linecap: round;
+            stroke-dasharray: 502.65;
+            stroke-dashoffset: 502.65;
+            transition: stroke-dashoffset .9s ease, stroke .3s
+        }
+
+        .gauge-copy {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center
+        }
+
+        .gauge-copy strong {
+            font: 700 37px 'Manrope', sans-serif;
+            letter-spacing: -1px
+        }
+
+        .gauge-copy span {
+            font-size: 10px;
+            color: #8b95a7;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 2px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 17px
+        }
+
+        .stat {
+            padding: 13px;
+            border: 1px solid #edf0f5;
+            background: #fbfcfe;
+            border-radius: 11px
+        }
+
+        .stat label {
+            display: block;
+            font-size: 9px;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            color: #929bad;
+            font-weight: 800;
+            margin-bottom: 7px
+        }
+
+        .stat strong {
+            font: 700 14px 'Manrope', sans-serif
+        }
+
+        .risk {
+            display: inline-flex;
+            padding: 5px 9px;
+            border-radius: 30px;
+            font: 800 10px 'Inter', sans-serif
+        }
+
+        .risk.HIGH {
+            background: var(--red-bg);
+            color: var(--red)
+        }
+
+        .risk.MEDIUM {
+            background: var(--amber-bg);
+            color: var(--amber)
+        }
+
+        .risk.LOW {
+            background: var(--green-bg);
+            color: var(--green)
+        }
+
+        .recommendation {
+            border: 1px solid #e6e4ff;
+            background: #f8f7ff;
+            border-radius: 12px;
+            padding: 14px
+        }
+
+        .recommendation h4 {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            color: #5b52c9;
+            margin: 0 0 7px
+        }
+
+        .recommendation p {
+            font-size: 11px;
+            line-height: 1.6;
+            color: #667188;
+            margin: 0
+        }
+
+        .triggers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px
+        }
+
+        .trigger {
+            font-size: 9px;
+            font-weight: 700;
+            color: #b34a54;
+            background: #fff0f1;
+            border: 1px solid #ffdfe2;
+            padding: 5px 8px;
+            border-radius: 6px
+        }
+
+        .disclaimer {
+            margin-top: 13px;
+            font-size: 9px;
+            color: #9aa3b3;
+            line-height: 1.5
+        }
+
+        .toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            background: #202a3d;
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 12px;
+            box-shadow: 0 10px 30px #17203333;
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: .2s;
+            z-index: 5
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: none
+        }
+
+        footer {
+            text-align: center;
+            color: #a0a8b7;
+            font-size: 10px;
+            padding: 25px 0 5px
+        }
+
+        @media(max-width:900px) {
+            .workspace {
+                grid-template-columns: 1fr
+            }
+
+            .result-panel {
+                position: static;
+                min-height: 0
+            }
+
+            .empty {
+                min-height: 300px
+            }
+        }
+
+        @media(max-width:600px) {
+            .shell {
+                padding: 22px 14px
+            }
+
+            .topbar {
+                align-items: flex-start
+            }
+
+            .top-meta {
+                display: none
+            }
+
+            .intro {
+                margin-bottom: 19px
+            }
+
+            .form-panel,
+            .result-panel {
+                padding: 19px;
+                border-radius: 16px
+            }
+
+            .fields,
+            .fields.three {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .panel-head {
+                align-items: flex-start
+            }
+
+            .model-tag {
+                font-size: 9px
+            }
+
+            .actions {
+                flex-direction: column
+            }
+
+            .reset {
+                min-height: 43px
+            }
+
+            .result-panel {
+                min-height: 0
+            }
+        }
+
+        @media(max-width:390px) {
+
+            .fields,
+            .fields.three {
+                grid-template-columns: 1fr
+            }
+
+            .brand h1 {
+                font-size: 18px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z" />
+                        <path d="m3.5 8.8 8.5 5 8.5-5M12 14v7" />
+                    </svg></div>
+                <div>
+                    <h1>ReturnIQ</h1>
+                    <p>Product return intelligence</p>
+                </div>
+            </div>
+            <div class="top-meta"><span class="status-dot"></span> Prediction service interface</div>
+        </header>
+        <section class="intro">
+            <div class="eyebrow">E-commerce analytics</div>
+            <h2>Understand return risk before dispatch.</h2>
+            <p>Enter order and customer details to estimate the likelihood of a product return.</p>
+        </section>
+
+        <section class="workspace">
+            <section class="panel form-panel" aria-labelledby="formTitle">
+                <div class="panel-head">
+                    <div class="panel-title" id="formTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <rect x="3" y="4" width="18" height="17" rx="2" />
+                            <path d="M8 2v4m8-4v4M3 10h18" />
+                        </svg>Order details</div><span class="model-tag">ML prediction</span>
+                </div>
+                <form id="predictionForm" action="/predict" method="POST">
+                    <div class="section-label">01&nbsp; Product & order</div>
+                    <div class="fields">
+                        <div class="field"><label for="category">Product category</label>
+                            <div class="control"><select id="category" name="category" required>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Clothing">Clothing</option>
+                                    <option value="Home">Home</option>
+                                    <option value="Beauty">Beauty</option>
+                                </select></div>
+                        </div>
+                        <div class="field"><label for="price">Product price <span class="hint">INR</span></label>
+                            <div class="control prefix"><span class="prefix-mark">₹</span><input type="number"
+                                    id="price" name="price" value="1200" min="1" step="1" required></div>
+                        </div>
+                        <div class="field"><label for="discount">Discount</label>
+                            <div class="control suffix"><input type="number" id="discount" name="discount" value="30"
+                                    min="0" max="100" step="1" required><span class="suffix-mark">%</span></div>
+                            <div class="quick-values"><button type="button"
+                                    onclick="setDiscount(10)">10%</button><button type="button"
+                                    onclick="setDiscount(25)">25%</button><button type="button"
+                                    onclick="setDiscount(50)">50%</button><button type="button"
+                                    onclick="setDiscount(70)">70%</button></div>
+                        </div>
+                        <div class="field"><label for="delivery">Delivery time</label>
+                            <div class="control suffix"><input type="number" id="delivery" name="delivery" value="4"
+                                    min="1" max="30" step="1" required><span class="suffix-mark">days</span></div>
+                        </div>
+                    </div>
+                    <div class="section-label">02&nbsp; Customer profile</div>
+                    <div class="fields three">
+                        <div class="field"><label for="past">Past returns <span class="hint">count</span></label>
+                            <div class="control"><input type="number" id="past" name="past" value="1" min="0" step="1"
+                                    required></div>
+                        </div>
+                        <div class="field"><label for="freq">Order frequency <span class="hint">count</span></label>
+                            <div class="control"><input type="number" id="freq" name="freq" value="6" min="1" step="1"
+                                    required></div>
+                        </div>
+                        <div class="field"><label for="avg">Average order value</label>
+                            <div class="control prefix"><span class="prefix-mark">₹</span><input type="number" id="avg"
+                                    name="avg" value="950" min="1" step="1" required></div>
+                        </div>
+                    </div>
+                    <div class="section-label">03&nbsp; Payment & logistics</div>
+                    <div class="fields">
+                        <div class="field"><label for="payment">Payment method</label>
+                            <div class="control"><select id="payment" name="payment" required>
+                                    <option value="Online">Online payment (UPI / card)</option>
+                                    <option value="COD">Cash on delivery</option>
+                                </select></div>
+                        </div>
+                        <div class="field"><label for="cod">COD usage</label>
+                            <div class="control"><select id="cod" name="cod" required>
+                                    <option value="0">No — prepaid</option>
+                                    <option value="1">Yes — cash on delivery</option>
+                                </select></div>
+                        </div>
+                    </div>
+                    <div class="actions"><button type="submit" id="submitBtn" class="analyze">Analyze return probability
+                            <span aria-hidden="true">→</span></button><button type="button" class="reset"
+                            onclick="resetForm()">Reset</button></div>
+                </form>
+            </section>
+
+            <aside class="panel result-panel" aria-live="polite">
+                <div class="result-head">
+                    <h3>Prediction overview</h3><span id="timestampBadge">Waiting for input</span>
+                </div>
+                <div id="emptyState" class="empty">
+                    <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.7">
+                            <path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7" />
+                        </svg></div>
+                    <h4>Your result will appear here</h4>
+                    <p>Complete the order details and run the analysis to view the model prediction, probability score
+                        and customer risk tier.</p>
+                    <div class="mini-note">Tip: Use the sample scenarios below to quickly test the prediction interface.
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:13px;flex-wrap:wrap;justify-content:center"><button
+                            type="button" class="quick-scenario" onclick="loadScenario('low')">Low-risk
+                            sample</button><button type="button" class="quick-scenario"
+                            onclick="loadScenario('high')">High-risk sample</button></div>
+                </div>
+                <div id="resultState">
+                    <div id="verdictBanner" class="verdict low">
+                        <div class="verdict-icon" id="verdictIcon"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5">
+                                <path d="m5 12 4 4L19 6" />
+                            </svg></div>
+                        <div><strong id="verdictText">RETURN UNLIKELY</strong><small id="verdictSub">Model
+                                classification result</small></div>
+                    </div>
+                    <div class="gauge-area">
+                        <div class="gauge"><svg viewBox="0 0 180 180" role="img" aria-label="Return probability gauge">
+                                <circle class="track" cx="90" cy="90" r="80" />
+                                <circle id="gaugeProgress" class="progress" cx="90" cy="90" r="80" />
+                            </svg>
+                            <div class="gauge-copy"><strong id="probPercent">0%</strong><span>Return probability</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stats">
+                        <div class="stat"><label>Customer risk tier</label><strong><span id="riskBadge"
+                                    class="risk LOW">LOW</span></strong></div>
+                        <div class="stat"><label>Model probability</label><strong id="rawProbability">0.00</strong>
+                        </div>
+                    </div>
+                    <div class="recommendation">
+                        <h4>Suggested next action</h4>
+                        <p id="recContent">Recommendation will appear here.</p>
+                        <div id="riskTriggers" class="triggers"></div>
+                    </div>
+                    <p class="disclaimer">This is a model-generated estimate, not a guarantee of customer behavior. Use
+                        it as decision support alongside your business rules.</p>
+                </div>
+            </aside>
+        </section>
+        <footer>ReturnIQ · Built with Flask &amp; Scikit-learn</footer>
+    </main>
+    <div id="toast" class="toast" role="status"></div>
+    <style>
+        .quick-scenario {
+            border: 1px solid #e4e2ff;
+            background: #f7f6ff;
+            color: #5b52c9;
+            border-radius: 8px;
+            padding: 8px 11px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer
+        }
+
+        .quick-scenario:hover {
+            background: #eeecff
+        }
+    </style>
+    <script>
+        const CIRCUMFERENCE = 2 * Math.PI * 80;
+        const form = document.getElementById('predictionForm');
+        const $ = id => document.getElementById(id);
+        let toastTimer;
+
+        function showToast(message) { const toast = $('toast'); toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2300) }
+        function setDiscount(value) { $('discount').value = value }
+        function syncPayment(value) { $('cod').value = value === 'COD' ? '1' : '0' }
+        $('payment').addEventListener('change', e => syncPayment(e.target.value));
+        $('cod').addEventListener('change', e => { $('payment').value = e.target.value === '1' ? 'COD' : 'Online' });
+
+        function loadScenario(type) {
+            const values = type === 'high' ? { category: 'Electronics', price: 2200, discount: 65, delivery: 9, past: 8, freq: 11, avg: 1700, payment: 'COD', cod: '1' } : { category: 'Home', price: 500, discount: 10, delivery: 2, past: 0, freq: 2, avg: 400, payment: 'Online', cod: '0' };
+            Object.entries(values).forEach(([key, value]) => $(key).value = value);
+            showToast((type === 'high' ? 'High' : 'Low') + '-risk sample loaded. Run analysis when ready.');
+        }
+        function resetForm() { form.reset(); $('emptyState').style.display = 'flex'; $('resultState').style.display = 'none'; $('timestampBadge').textContent = 'Waiting for input'; showToast('Form reset'); }
+
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (!form.reportValidity()) return;
+            const button = $('submitBtn'); const original = button.innerHTML; button.disabled = true; button.innerHTML = '<span class="spinner"></span>Analyzing order…';
+            try {
+                const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json, text/html' } });
+                const body = await response.text(); if (!response.ok) throw new Error('Server error (' + response.status + '). Please try again.');
+                let result, probability, risk;
+                if ((response.headers.get('content-type') || '').includes('application/json')) { const data = JSON.parse(body); result = data.result; probability = Number(data.probability); risk = String(data.risk || 'MEDIUM').toUpperCase(); }
+                else {
+                    const resultMatch = body.match(/Result:\s*(RETURNED|NOT RETURNED)/i);
+                    const probMatch = body.match(/Probability:\s*([0-9]*\.?[0-9]+)/i);
+                    const riskMatch = body.match(/Risk Level:\s*(HIGH|MEDIUM|LOW)/i);
+                    if (!resultMatch || !probMatch) throw new Error('Unexpected response from the prediction server.');
+                    result = resultMatch[1].toUpperCase(); probability = Number(probMatch[1]); risk = riskMatch ? riskMatch[1].toUpperCase() : 'MEDIUM';
+                }
+                if (!Number.isFinite(probability)) throw new Error('The server returned an invalid probability.');
+                probability = Math.max(0, Math.min(1, probability));
+                displayResults(result, probability, risk, { past: Number($('past').value), discount: Number($('discount').value), cod: Number($('cod').value) });
+            } catch (error) { console.error(error); showToast(error.message || 'Prediction failed. Check that Flask is running.'); }
+            finally { button.disabled = false; button.innerHTML = original; }
+        });
+
+        function displayResults(result, probability, risk, factors) {
+            $('emptyState').style.display = 'none'; $('resultState').style.display = 'block';
+            const percent = Math.round(probability * 100); $('probPercent').textContent = percent + '%'; $('rawProbability').textContent = probability.toFixed(2);
+            const progress = $('gaugeProgress'); progress.style.strokeDasharray = CIRCUMFERENCE; progress.style.strokeDashoffset = CIRCUMFERENCE * (1 - probability);
+            const color = percent >= 65 ? '#d44755' : percent >= 35 ? '#d69a32' : '#0d9b72'; progress.style.stroke = color;
+            const returned = String(result).toUpperCase() === 'RETURNED'; const banner = $('verdictBanner'); banner.className = 'verdict ' + (returned ? 'high' : 'low');
+            $('verdictText').textContent = returned ? 'PRODUCT RETURN PREDICTED' : 'RETURN NOT PREDICTED';
+            $('verdictSub').textContent = returned ? 'The model classified this order as likely to be returned.' : 'The model classified this order as unlikely to be returned.';
+            $('verdictIcon').innerHTML = returned ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6 6 18"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 4 4L19 6"/></svg>';
+            const safeRisk = ['HIGH', 'MEDIUM', 'LOW'].includes(risk) ? risk : 'MEDIUM'; $('riskBadge').className = 'risk ' + safeRisk; $('riskBadge').textContent = safeRisk;
+            const triggers = []; if (factors.past > 5) triggers.push('Frequent past returns'); if (factors.discount > 50) triggers.push('High discount'); if (factors.cod === 1) triggers.push('Cash on delivery');
+            $('riskTriggers').replaceChildren(...triggers.map(label => { const tag = document.createElement('span'); tag.className = 'trigger'; tag.textContent = label; return tag; }));
+            $('recContent').textContent = safeRisk === 'HIGH' || returned ? 'Consider manual verification or OTP confirmation before dispatch. Where appropriate, offer a prepaid incentive to encourage prepaid orders.' : safeRisk === 'MEDIUM' ? 'Send clear product information and delivery updates to help reduce uncertainty and buyer remorse.' : 'This order may be suitable for standard dispatch. Continue monitoring delivery and customer feedback.';
+            $('timestampBadge').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            if (window.innerWidth < 900) $('resultState').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+
+</html>
